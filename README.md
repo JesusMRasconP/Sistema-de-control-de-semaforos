@@ -1,6 +1,9 @@
-# Sistema-de-control-de-semaforos-
+# Sistema de Control de Semáforos e Integración HMI
 
-Sistema para controlar dos semaforos sincoronizados con un timer general,
-los cuales por medio de una rutina manual y/o automatica podemos diagnosticar fallas en el sistema activando las luces independientemente,
-ademas de un sistemas de seguridad donde se restringen ciertas algunas funciones dependiendo de tu nivel de acceso,
-integrando a su vez el monitoreo de alarmas, si se detecta que alguna luz no enciende cuando deberia.
+Sistema de control industrial diseñado para la gestión sincronizada de dos semáforos mediante un temporizador maestro en Studio 5000, integrando modos de operación manual y automático, diagnóstico avanzado de fallas y un sistema de seguridad basado en niveles de acceso de operador en FactoryTalk View ME.
+
+## Características Principales
+- **Arquitectura Modular:** Estructura organizada mediante llamadas `JSR` (`Main`, `Automatico`, `Manual`, `Varios` y `Alarms`).
+- **Control y Diagnóstico:** Uso de comparadores `LIM`, temporizadores (`TON`) y detección de fallas con contactos cerrados (`XIO`).
+- **Gestión de Alarmas:** Enclavamiento de bits (`OTL`/`OTU`) a través de una palabra `DINT` sincronizada con el objeto *Alarm Summary* de la HMI para reconocer, silenciar y limpiar eventos en tiempo real.
+- **Seguridad Industrial:** Pantalla de inicio de sesión (*Login*) con restricciones de permisos para acciones críticas de operador.
